@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Moogani</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c23 50%, #6b8e23 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #e8f5e9;
+            font-style: italic;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+
+        .photo-container {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .photo-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .audio-title {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .moogani-name {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .moogani-name h2 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .moogani-name button {
+            background: linear-gradient(135deg, #8b4513, #a0522d);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .moogani-name button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .words-section h2 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 25px;
+        }
+
+        .word-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .word-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .language-block {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .english-block {
+            background: #e3f2fd;
+        }
+
+        .moogani-block {
+            background: #fff3e0;
+        }
+
+        .language-label {
+            font-size: 0.85em;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .word-text {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .english-block .word-text {
+            color: #1565c0;
+        }
+
+        .moogani-block .word-text {
+            color: #e65100;
+        }
+
+        .play-btn {
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .english-btn {
+            background: linear-gradient(135deg, #1976d2, #2196f3);
+            color: white;
+            box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+        }
+
+        .moogani-btn {
+            background: linear-gradient(135deg, #e65100, #ff9800);
+            color: white;
+            box-shadow: 0 4px 15px rgba(230, 81, 0, 0.3);
+        }
+
+        .play-icon {
+            font-size: 1.2em;
+        }
+
+        footer {
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            margin-top: 40px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 500px) {
+            .word-row {
+                flex-direction: column;
+            }
+
+            .language-block {
+                width: 100%;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to Moogani</h1>
+        <p class="subtitle">A place of natural beauty and its own language</p>
+
+        <div class="photo-container">
+            <img src="Moogani.jpeg" alt="The beautiful bushland of Moogani">
+        </div>
+
+        <div class="moogani-name">
+            <div class="audio-title">
+                <h2>Hear the name: <em>Moogani</em></h2>
+            </div>
+            <button onclick="playAudio('Moogani.wav')">
+                <span class="play-icon">&#9658;</span> Play "Moogani"
+            </button>
+        </div>
+
+        <div class="words-section">
+            <h2>Learn the Moogani Language</h2>
+
+            <div class="word-card">
+                <div class="word-row">
+                    <div class="language-block english-block">
+                        <div class="language-label">English</div>
+                        <div class="word-text">Hi</div>
+                        <button class="play-btn english-btn" onclick="playAudio('Hi.wav')">
+                            <span class="play-icon">&#9658;</span> Play
+                        </button>
+                    </div>
+                    <div class="language-block moogani-block">
+                        <div class="language-label">Moogani</div>
+                        <div class="word-text">Ye-ei</div>
+                        <button class="play-btn moogani-btn" onclick="playAudio('Hi Translated.wav')">
+                            <span class="play-icon">&#9658;</span> Play
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="word-card">
+                <div class="word-row">
+                    <div class="language-block english-block">
+                        <div class="language-label">English</div>
+                        <div class="word-text">Good Morning</div>
+                        <button class="play-btn english-btn" onclick="playAudio('Good Morning.wav')">
+                            <span class="play-icon">&#9658;</span> Play
+                        </button>
+                    </div>
+                    <div class="language-block moogani-block">
+                        <div class="language-label">Moogani</div>
+                        <div class="word-text">Oliee-ah</div>
+                        <button class="play-btn moogani-btn" onclick="playAudio('Good Morning translated.wav')">
+                            <span class="play-icon">&#9658;</span> Play
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="word-card">
+                <div class="word-row">
+                    <div class="language-block english-block">
+                        <div class="language-label">English</div>
+                        <div class="word-text">Good Night</div>
+                        <button class="play-btn english-btn" onclick="playAudio('Good Night.wav')">
+                            <span class="play-icon">&#9658;</span> Play
+                        </button>
+                    </div>
+                    <div class="language-block moogani-block">
+                        <div class="language-label">Moogani</div>
+                        <div class="word-text">Dae-is</div>
+                        <button class="play-btn moogani-btn" onclick="playAudio('Good Night translated.wav')">
+                            <span class="play-icon">&#9658;</span> Play
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>The Moogani Language Project</p>
+        </footer>
+    </div>
+
+    <script>
+        function playAudio(filename) {
+            const audio = new Audio(filename);
+            audio.play();
+        }
+    </script>
+</body>
+</html>
